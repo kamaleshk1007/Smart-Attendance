@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complaint Box</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+<h2>Submit Your Complaint</h2>
+
+<div class="container">
+    <textarea id="complaintInput" placeholder="Write your complaint here"></textarea>
+    <button onclick="submitComplaint()">Submit</button>
+
+    <h3>Submitted Complaints</h3>
+    <ul id="complaintList"></ul>
+
+    <button onclick="goBack()" class="back-btn">Back</button>
+</div>
+
+<script src="complaints.js"></script>
+</body>
+</html>

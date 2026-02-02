@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+    body { font-family: Arial; text-align: center; background: #fafafa; }
+    .container { margin-top: 50px; }
+    .status-card { background: white; display: inline-block; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+    button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border: none; border-radius: 6px; }
+    #presentBtn { background: #4caf50; color: white; }
+    #absentBtn { background: #f44336; color: white; }
+</style>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampusLive | Attendance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="attendance-box">
+    <h3 id="studentName"></h3>
+
+    <p id="attendanceStatus">Attendance Not Marked Today ⚠</p>
+
+    <button id="presentBtn" class="present-btn">Mark Present</button>
+    <button id="absentBtn" class="absent-btn">Mark Absent</button>
+    <button id="ondutyBtn">On Duty</button>
+
+    <button onclick="goBack()" class="back-btn">Back</button>
+</div>
+
+    <script src="attendance.js"></script>
+</body>
+</html>

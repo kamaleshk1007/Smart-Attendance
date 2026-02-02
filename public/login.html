@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampusLive | Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+<div class="login-container">
+    <h2>SmartCampusLive</h2>
+    <form onsubmit="handleLogin(event)">
+        <input type="email" id="email" placeholder="College Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p class="role-switch">
+        <span onclick="alert('Admin portal coming soon!')">Admin Login</span>
+    </p>
+</div>
+<script>
+async function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    try {
+        const response = await fetch("http://localhost:5000/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+        const data = await response.json();
+        if (data.user.role === "admin") {
+    window.location.href = "admin-dashboard.html";
+        } else if (data.user.role === "faculty") {
+    window.location.href = "faculty-dashboard.html";
+        } else {
+    window.location.href = "student-dashboard.html";
+        }
+    } catch (error) {
+        alert("Server error 😢");
+    }
+}
+</script>
+</body>
+</html>

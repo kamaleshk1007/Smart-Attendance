@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampusLive | Events</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- FullCalendar CDN -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+<div class="container">
+    <h2>📅 Event Management</h2>
+
+    <div class="event-form">
+        <input type="text" id="eventTitle" placeholder="Enter Event Title" required>
+        <input type="date" id="eventDate" required>
+        <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <h3>📌 Existing Events</h3>
+    <div id="eventList"></div>
+
+    <h3>🗓️ Calendar View</h3>
+    <div id="calendar" style="max-width:900px; margin:auto;"></div>
+
+    <button onclick="goBack()" class="back-btn">Back</button>
+</div>
+
+<script src="events.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", loadCalendar);
+
+async function loadCalendar() {
+    const token = localStorage.getItem("token");
+
+    const res = await fetch("http://localhost:5000/api/events", {
+        headers: { "Authorization": `Bearer ${token}` }
+    });
+
+    const events = await res.json();
+
+    const calendar = new FullCalendar.Calendar(document.getElementById("calendar"), {
+        initialView: "dayGridMonth",
+        events: events.map(e => ({
+            title: e.title,
+            start: e.date,
+            id: e._id
+        })),
+        eventClick: function(info) {
+            alert("Event: " + info.event.title);
+        }
+    });
+
+    calendar.render();
+}
+</script>
+
+</body>
+</html>

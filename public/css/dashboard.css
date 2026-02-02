@@ -1,0 +1,86 @@
+/* public/css/dashboard.css */
+:root {
+  --bg: #f5f7fa;
+  --task-bg: #222831;
+  --card-bg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #111827;
+}
+
+/* Taskbar */
+.taskbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--task-bg);
+  padding: 10px 14px;
+  color: #fff;
+}
+.taskbar-left { display: flex; gap: 8px; align-items: center; }
+.tab-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.03); }
+
+.taskbar-right { display: flex; align-items: center; gap: 8px; }
+.menu-container { position: relative; }
+.menu-btn {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 20px;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.menu-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+  background: var(--card-bg);
+  min-width: 200px;
+  box-shadow: 0 8px 24px rgba(13, 27, 62, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 40;
+}
+.menu-content button {
+  display:block; width:100%; padding:10px 12px; border:none; background:transparent; text-align:left; cursor:pointer; font-weight:600;
+}
+.menu-content button:hover { background: #f1f5f9; }
+
+.tab-section, .shortcut-section {
+  background: var(--card-bg);
+  margin: 18px auto;
+  width: min(1100px, 96%);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.06);
+  padding: 18px;
+}
+
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; }
+.data-table thead tr { background: linear-gradient(90deg,#f8fafc,#eef2ff); }
+.data-table th, .data-table td { border: 1px solid #e6eef7; padding: 10px; text-align: center; font-size: 14px; }
+.data-table tbody tr:nth-child(even){ background: #fbfdff; }
+
+.chart-wrap { margin-top: 18px; }
+canvas { width: 100% !important; height: 320px !important; }
+
+@media (max-width: 720px) {
+  .tab-section, .shortcut-section { padding: 12px; width: 96%; }
+  canvas { height: 240px !important; }
+}

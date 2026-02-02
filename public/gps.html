@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mark Attendance — GPS</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:Arial;margin:24px;background:#f6f8fb}
+    .card{background:#fff;padding:18px;border-radius:10px;max-width:520px;margin:auto;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+    input,button{padding:10px;margin-top:8px;border-radius:8px;border:1px solid #ddd;width:100%}
+    button{background:#1e88e5;color:#fff;border:none;cursor:pointer}
+    small{color:#666}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Mark Attendance</h2>
+    <p id="sessionInfo">Preparing...</p>
+    <label>Roll No</label>
+    <input id="rollNo" placeholder="24IT1347" />
+    <button id="markBtn">Mark Attendance (uses GPS)</button>
+    <p id="result" style="margin-top:12px"></p>
+    <small>Allow GPS when asked.</small>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const sessionId = params.get('session');
+    const sessionInfo = document.getElementById('sessionInfo');
+    const markBtn = document.getElementById('markBtn');
+    if (!sessionId) {
+      sessionInfo.innerText = "❌ No session specified!";
+      markBtn.disabled = true;
+    } else {
+      sessionInfo.innerHTML = "Session: <strong>" + sessionId + "</strong>";
+    }
+
+    markBtn.addEventListener('click', () => {
+      const roll = document.getElementById('rollNo').value.trim();
+      const result = document.getElementById('result');
+      if (!roll) { result.innerText = "Enter roll no first."; return; }
+
+      result.innerText = "Getting GPS...";
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        try {
+          const res = await fetch('/api/mark-attendance', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              session_id: sessionId,
+              roll_no: roll,
+              latitude: pos.coords.latitude,
+              longitude: pos.coords.longitude
+            })
+          });
+          const data = await res.json();
+          if (data.success) {
+            result.innerHTML = "✅ " + data.status + " — " + data.distance_meters + "m";
+          } else {
+            result.innerText = "❌ " + (data.error || "Unknown");
+          }
+        } catch (err) {
+          result.innerText = "❌ Network/server error: " + err;
+        }
+      }, (err) => {
+        result.innerText = "❌ GPS error: " + err.message;
+      });
+    });
+  </script>
+</body>
+</html>

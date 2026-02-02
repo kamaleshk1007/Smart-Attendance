@@ -1,0 +1,16 @@
+here first i give the stucture of the entire smart attandance folder
+Smart live campus (need to be changed to Smart Attendance)
+    .vscode
+        settings.json
+    data
+        attandance.sqlite
+    node_modules
+        Entire node modules much more to list out
+     public 
+        admin-dashboard.html
+        admin.js
+        app.js
+        attendance.html
+        attandance.js
+        complaints.html
+        

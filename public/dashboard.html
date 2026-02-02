@@ -1,0 +1,140 @@
+<!-- public/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard - Smart Attendance</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="tab-btn" onclick="openTab('profile')">👤 Profile</button>
+      <button class="tab-btn" onclick="openTab('attendance')">📅 Attendance</button>
+      <button class="tab-btn" onclick="openTab('results')">📖 Results</button>
+      <button class="tab-btn" onclick="openTab('analysis')">📊 Analysis</button>
+      <!-- new tab -->
+      <button class="tab-btn" onclick="openTab('options')">🛰️ Attendance Options</button>
+    </div>
+
+    <div class="taskbar-right">
+      <div class="menu-container">
+        <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+        <div id="shortcutMenu" class="menu-content" aria-hidden="true">
+          <button onclick="openSection('notes')">📘 Class Notes</button>
+          <button onclick="openSection('questions')">📂 Question Banks</button>
+          <button onclick="openSection('timetable')">📅 Time Tables</button>
+          <button onclick="openSection('exams')">📝 Exam Schedules</button>
+          <button onclick="openSection('events')">🎉 Events</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sections -->
+  <div id="profile" class="tab-section">
+    <h2>Student Profile</h2>
+    <p><strong>Name:</strong> Kamalesh</p>
+    <p><strong>Roll No:</strong> 24IT1347</p>
+    <p><strong>Department:</strong> IT</p>
+  </div>
+
+  <div id="attendance" class="tab-section" style="display:none;">
+    <h2>Attendance Record (sample)</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          <!-- sample rows — keep as-is -->
+          <tr><td>01-Jul-2025</td><td>Present</td></tr>
+          <tr><td>02-Jul-2025</td><td>Present</td></tr>
+          <tr><td>03-Jul-2025</td><td>Absent</td></tr>
+          <tr><td>04-Jul-2025</td><td>Present</td></tr>
+          <tr><td>05-Jul-2025</td><td>Present</td></tr>
+          <tr><td>06-Jul-2025</td><td>Present</td></tr>
+          <tr><td>07-Jul-2025</td><td>Absent</td></tr>
+          <tr><td>08-Jul-2025</td><td>Present</td></tr>
+          <tr><td>09-Jul-2025</td><td>Present</td></tr>
+          <tr><td>10-Jul-2025</td><td>Present</td></tr>
+          <tr><td>11-Jul-2025</td><td>Present</td></tr>
+          <tr><td>12-Jul-2025</td><td>Present</td></tr>
+          <tr><td>13-Jul-2025</td><td>Absent</td></tr>
+          <tr><td>14-Jul-2025</td><td>Present</td></tr>
+          <tr><td>15-Jul-2025</td><td>Present</td></tr>
+
+          <tr><td>01-Aug-2025</td><td>Present</td></tr>
+          <tr><td>02-Aug-2025</td><td>Absent</td></tr>
+          <tr><td>03-Aug-2025</td><td>Present</td></tr>
+          <tr><td>04-Aug-2025</td><td>Present</td></tr>
+          <tr><td>05-Aug-2025</td><td>Absent</td></tr>
+          <tr><td>06-Aug-2025</td><td>Present</td></tr>
+          <tr><td>07-Aug-2025</td><td>Present</td></tr>
+          <tr><td>08-Aug-2025</td><td>Present</td></tr>
+          <tr><td>09-Aug-2025</td><td>Present</td></tr>
+          <tr><td>10-Aug-2025</td><td>Present</td></tr>
+          <tr><td>11-Aug-2025</td><td>Present</td></tr>
+          <tr><td>12-Aug-2025</td><td>Present</td></tr>
+          <tr><td>13-Aug-2025</td><td>Present</td></tr>
+          <tr><td>14-Aug-2025</td><td>Present</td></tr>
+          <tr><td>15-Aug-2025</td><td>Present</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-wrap"><canvas id="attendanceChart"></canvas></div>
+  </div>
+
+  <div id="results" class="tab-section" style="display:none;">
+    <h2>Exam Results</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Exam</th><th>Data Structures</th><th>Java</th><th>Maths</th><th>Data Analytics</th><th>Digital Logic</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Model 1</td><td>72</td><td>70</td><td>67</td><td>73</td><td>68</td></tr>
+          <tr><td>Model 2</td><td>78</td><td>75</td><td>74</td><td>77</td><td>72</td></tr>
+          <tr><td>Model 3</td><td>81</td><td>80</td><td>79</td><td>83</td><td>85</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-wrap"><canvas id="resultChart"></canvas></div>
+  </div>
+
+  <div id="analysis" class="tab-section" style="display:none;">
+    <h2>Overall Analysis</h2>
+    <p>Average attendance vs average marks.</p>
+    <div class="chart-wrap"><canvas id="analysisChart"></canvas></div>
+  </div>
+
+  <!-- New Attendance Options Section -->
+  <div id="options" class="tab-section" style="display:none;">
+    <h2>Attendance Options</h2>
+    <p>Select how you want to interact with attendance system:</p>
+    <button onclick="window.location.href='gps.html'">📍 Mark Attendance (GPS)</button>
+    <button onclick="window.location.href='teacher.html'">👩‍🏫 Teacher Panel</button>
+  </div>
+
+  <!-- Shortcut sections -->
+  <div id="notes" class="shortcut-section" style="display:none;">
+    <h2>Class Notes</h2><p>Placeholder for notes/links/uploads.</p>
+  </div>
+  <div id="questions" class="shortcut-section" style="display:none;">
+    <h2>Question Banks</h2><p>Placeholder for question banks.</p>
+  </div>
+  <div id="timetable" class="shortcut-section" style="display:none;">
+    <h2>Time Table</h2><p>Placeholder for class timetable.</p>
+  </div>
+  <div id="exams" class="shortcut-section" style="display:none;">
+    <h2>Exam Schedules</h2><p>Placeholder for exam schedules.</p>
+  </div>
+  <div id="events" class="shortcut-section" style="display:none;">
+    <h2>Events</h2><p>Placeholder for events and announcements.</p>
+  </div>
+
+  <script src="js/tabs.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>

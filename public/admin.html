@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Create Attendance Session</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:Arial;margin:24px;background:#f6f8fb}
+    .card{background:#fff;padding:18px;border-radius:10px;max-width:520px;margin:auto;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+    input,button{padding:10px;margin-top:8px;border-radius:8px;border:1px solid #ddd;width:100%}
+    button{background:#43a047;color:#fff;border:none;cursor:pointer}
+    small{color:#666}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Attendance Session</h2>
+    <p>Use this page when teacher is in the classroom. It will generate a short-lived link for students.</p>
+
+    <label>Teacher ID (optional)</label>
+    <input id="teacherId" placeholder="teacher1" />
+
+    <label>Radius in meters (allowed distance)</label>
+    <input id="radius" type="number" value="30" />
+
+    <label>Duration (minutes)</label>
+    <input id="duration" type="number" value="10" />
+
+    <button id="createBtn">Use my current GPS and create session</button>
+
+    <p id="out" style="margin-top:12px"></p>
+    <small>Students will open the provided link to mark attendance.</small>
+  </div>
+
+  <script>
+    document.getElementById('createBtn').addEventListener('click', () => {
+      const teacher = document.getElementById('teacherId').value || 'teacher1';
+      const radius = parseInt(document.getElementById('radius').value) || 30;
+      const duration = parseInt(document.getElementById('duration').value) || 10;
+      const out = document.getElementById('out');
+
+      if (!navigator.geolocation) { out.innerText = 'GPS not supported in this browser'; return; }
+      out.innerText = 'Getting your GPS...';
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+
+        try {
+          const res = await fetch('/api/create-session', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ teacher_id: teacher, latitude: lat, longitude: lon, radius_meters: radius, duration_minutes: duration })
+          });
+          const data = await res.json();
+          if (data.success) {
+            out.innerHTML = `Session created. Share this link with students:<br><a href="${data.link}" target="_blank">${data.link}</a><br>Expires at: ${data.expires_at}`;
+          } else {
+            out.innerText = 'Error creating session: ' + (data.error || 'unknown');
+          }
+        } catch (e) {
+          out.innerText = 'Network/server error';
+        }
+      }, (err) => {
+        out.innerText = 'GPS access denied or failed';
+      }, { enableHighAccuracy:true, timeout:10000 });
+    });
+  </script>
+</body>
+</html>

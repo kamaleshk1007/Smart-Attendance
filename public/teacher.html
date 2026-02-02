@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Create Session — Teacher</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial; margin: 24px; background: #f6f8fb; }
+    .card { background:#fff;padding:18px;border-radius:10px;max-width:520px;margin:auto;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+    input,button { padding:10px; margin-top:8px; border-radius:8px; border:1px solid #ddd; width:100%; }
+    button { background:#1e88e5;color:#fff;border:none;cursor:pointer }
+    small{color:#666}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Attendance Session</h2>
+    <label>Teacher ID</label>
+    <input id="teacherId" placeholder="T001" />
+    <label>Duration (minutes)</label>
+    <input id="duration" type="number" value="10" />
+    <button id="createBtn">Create Session</button>
+    <p id="result" style="margin-top:12px"></p>
+  </div>
+
+  <script>
+    document.getElementById('createBtn').addEventListener('click', async () => {
+      const teacherId = document.getElementById('teacherId').value.trim() || "T001";
+      const duration = parseInt(document.getElementById('duration').value) || 10;
+      const result = document.getElementById('result');
+
+      if (!navigator.geolocation) {
+        result.innerText = "GPS not supported on this device.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+
+        try {
+          const res = await fetch('/api/create-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              teacher_id: teacherId,
+              latitude: lat,
+              longitude: lon,
+              radius_meters: 50,
+              duration_minutes: duration
+            })
+          });
+
+          const data = await res.json();
+          if (data.success) {
+            result.innerHTML = `✅ Session Created!<br>Share this link with students: <a href="${data.link}" target="_blank">${data.link}</a>`;
+          } else {
+            result.innerText = "❌ Error: " + (data.error || "Unknown");
+          }
+        } catch (err) {
+          result.innerText = "❌ Network/server error: " + err;
+        }
+      }, (err) => {
+        result.innerText = "❌ GPS error: " + err.message;
+      }, { enableHighAccuracy: true });
+    });
+  </script>
+</body>
+</html>
